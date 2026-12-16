@@ -1,0 +1,23 @@
+# Rust
+/core/target/
+
+# Flutter / Dart
+.dart_tool/
+build/
+pubspec.lock
+*.iml
+
+# Node / Web
+node_modules/
+dist/
+
+# Prebuilt native & wasm binaries (built locally via tool/build_*.sh or in release.yml)
+/packages/recite-flutter/ios/ReciteCore.xcframework/
+/packages/recite-flutter/android/src/main/jniLibs/
+/packages/recite-flutter/macos/librecite_core.dylib
+/packages/recite-flutter/linux/librecite_core.so
+/packages/recite-flutter/windows/recite_core.dll
+/packages/recite-web/wasm/*.wasm
+
+# OS
+.DS_Store

@@ -1,0 +1,67 @@
+name: Release Native & Web Artifacts
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+jobs:
+  build-apple:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-ios,aarch64-apple-ios-sim,aarch64-apple-darwin
+      - name: Build macOS dylib and iOS ReciteCore.xcframework
+        run: |
+          chmod +x packages/recite-flutter/tool/build_native.sh
+          ./packages/recite-flutter/tool/build_native.sh host
+          ./packages/recite-flutter/tool/build_native.sh ios
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apple-binaries
+          path: |
+            packages/recite-flutter/macos/librecite_core.dylib
+            packages/recite-flutter/ios/ReciteCore.xcframework
+
+  build-android-linux-wasm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown,aarch64-linux-android,armv7-linux-androideabi,x86_64-linux-android,x86_64-unknown-linux-gnu
+      - name: Install cargo-ndk
+        run: cargo install cargo-ndk --locked
+      - name: Build Android jniLibs (16 KB aligned), Linux .so, and Web .wasm
+        run: |
+          chmod +x packages/recite-flutter/tool/build_native.sh packages/recite-web/tool/build_wasm.sh
+          ./packages/recite-flutter/tool/build_native.sh android
+          ./packages/recite-flutter/tool/build_native.sh linux
+          ./packages/recite-web/tool/build_wasm.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-linux-wasm-binaries
+          path: |
+            packages/recite-flutter/android/src/main/jniLibs
+            packages/recite-flutter/linux/librecite_core.so
+            packages/recite-web/wasm
+
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc
+      - name: Build Windows recite_core.dll
+        shell: bash
+        run: |
+          chmod +x packages/recite-flutter/tool/build_native.sh
+          ./packages/recite-flutter/tool/build_native.sh windows
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-binaries
+          path: packages/recite-flutter/windows/recite_core.dll

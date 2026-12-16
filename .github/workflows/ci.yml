@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  rust-core:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - name: Run Rust unit tests
+        working-directory: core
+        run: cargo test --lib
+      - name: Build WebAssembly modules
+        run: chmod +x packages/recite-web/tool/build_wasm.sh && ./packages/recite-web/tool/build_wasm.sh
+
+  flutter-package:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - name: Build host native library
+        run: chmod +x packages/recite-flutter/tool/build_native.sh && ./packages/recite-flutter/tool/build_native.sh host
+      - name: Analyze and test recite_flutter
+        working-directory: packages/recite-flutter
+        run: |
+          flutter pub get
+          dart analyze lib/
+          flutter test test/recite_flutter_test.dart test/lead_cursor_test.dart

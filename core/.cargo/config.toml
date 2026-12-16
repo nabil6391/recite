@@ -1,0 +1,11 @@
+# Desktop x86_64 builds target x86-64-v3 (AVX2 + FMA: Intel Haswell 2013+, AMD Zen / Excavator), so src/simd.rs maps the SIMD ops to
+# SSE instead of the portable lane-by-lane loops (build.rs `recite_x86simd`). Remove these to build for older x86 CPUs (same numbers,
+# about 10x slower: Naml P8 92 ms per step on the portable lanes, 8.3 on SSE). Applies when cargo runs from this directory. Android x86_64 (emulators) keeps its target default.
+[target.x86_64-unknown-linux-gnu]
+rustflags = ["-C", "target-cpu=x86-64-v3"]
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-cpu=x86-64-v3"]
+[target.x86_64-pc-windows-gnu]
+rustflags = ["-C", "target-cpu=x86-64-v3"]
+[target.x86_64-apple-darwin]
+rustflags = ["-C", "target-cpu=x86-64-v3"]

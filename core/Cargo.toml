@@ -1,0 +1,56 @@
+[package]
+name = "recite-core"
+version = "0.1.0"
+edition = "2021"
+description = "Cross-platform native Rust core and C FFI for recite-sdk (Flutter / iOS / Android / Desktop)"
+
+[lib]
+name = "recite_core"
+crate-type = ["cdylib", "staticlib", "rlib"]
+path = "src/lib.rs"
+
+# Tilawa's and Naml Tajweed's listeners, the FireRed VAD and the scan kernels are modules of this crate (src/zipformer, src/fastconformer, src/firered,
+# src/sgscan, one SIMD shim in src/simd.rs). Natively (phones, desktop) they are ordinary Rust modules behind the recite_zipformer_* / recite_s8_*
+# C API; the web's standalone wasm modules are this same crate built with one of the module-* features below.
+[dependencies]
+libm = "0.2"
+# feature `gpu` (src/gpu.rs: Naml's core on Vulkan / Metal)
+wgpu = { version = "26", optional = true }
+pollster = { version = "0.4", optional = true }
+serde_json = { version = "1", optional = true }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+# panic = "unwind" (the default): the C ABI catches panics (src/ffi.rs) and poisons the handle. Not set explicitly so
+# wasm32-unknown-unknown keeps its target default (abort: wasm cannot unwind) and the wasm build is unchanged.
+debug = false
+
+[dev-dependencies]
+serde_json = "1"
+
+# One web wasm module per build (`packages/recite-web/tool/build_wasm.sh`):
+# only that module's `extern "C"` functions are exported (no_mangle) and the rest of the crate is left out. At most one at a time.
+[features]
+default = []
+# Library-only mode (no C ABI / wasm JSON `#[no_mangle]` exports), for downstream crates extending `recite-core`.
+lib-only = []
+# Tilawa's / Naml's encoder on the GPU natively (wgpu: Vulkan, Metal); src/gpu.rs, src/zipformer/gpu_plan.rs
+gpu = ["dep:wgpu", "dep:pollster", "dep:serde_json"]
+module-zipformer = []
+module-fastconformer = []
+module-firered = []
+wav2vec2 = []
+module-wav2vec2 = []
+# Experiments / benches, as they were in the separate crates (each applies to the module that has it).
+prof = []
+qb64 = []
+qb256 = []
+kbench = []
+wq = []
+q128-sym = []
+q128-zp = []
+q256-sym = []
+q256-dual = []
+qb32 = []
