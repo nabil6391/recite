@@ -1,3 +1,12 @@
 build/
 .dart_tool/
 pubspec.lock
+
+# Include prebuilt native binaries in the pub.dev archive even though root .gitignore excludes them from git.
+!ios/ReciteCore.xcframework/
+!ios/ReciteCore.xcframework/**
+!android/src/main/jniLibs/
+!android/src/main/jniLibs/**
+!macos/librecite_core.dylib
+!linux/librecite_core.so
+!windows/recite_core.dll
