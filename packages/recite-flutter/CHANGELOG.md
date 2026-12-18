@@ -1,3 +1,8 @@
+## 0.1.1
+
+* First release from the public `recite` repository: `repository` and `issue_tracker` now point to `nabil6391/recite`.
+* Bundles the Linux and Windows libraries alongside Android, iOS and macOS.
+
 ## 0.1.0
 
 * Initial release of `recite_flutter` — Flutter FFI plugin for real-time on-device Quran recitation tracking powered by `recite-core` (Rust).

@@ -1,6 +1,6 @@
 name: recite_flutter
 description: Cross-platform Flutter FFI plugin for real-time on-device Quran recitation tracking powered by the native Rust recite-core engine.
-version: 0.1.0
+version: 0.1.1
 homepage: https://recite.nabilmh.com
 repository: https://github.com/nabil6391/recite/tree/main/packages/recite-flutter
 issue_tracker: https://github.com/nabil6391/recite/issues
