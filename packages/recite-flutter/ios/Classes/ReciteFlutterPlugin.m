@@ -1,6 +1,7 @@
 #import "ReciteFlutterPlugin.h"
 #include "recite_core.h"
 
+__attribute__((visibility("default"))) __attribute__((used))
 const void* const kReciteCoreKeep[] = {
   (const void*)recite_alloc,
   (const void*)recite_dealloc,
@@ -76,13 +77,15 @@ const void* const kReciteCoreKeep[] = {
   (const void*)recite_fastconformer_last_error,
 };
 
+__attribute__((visibility("default"))) __attribute__((used))
 const void* recite_flutter_symbols(void) {
   return (const void*)kReciteCoreKeep;
 }
 
+static volatile const void* gReciteCoreKeepSink = NULL;
+
 @implementation ReciteFlutterPlugin
 + (void)registerWithRegistrar:(NSObject<FlutterPluginRegistrar>*)registrar {
-  volatile const void* keep = recite_flutter_symbols();
-  (void)keep;
+  gReciteCoreKeepSink = recite_flutter_symbols();
 }
 @end
