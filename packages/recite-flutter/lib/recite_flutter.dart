@@ -4,6 +4,7 @@
 /// panic the native handle is poisoned: every later call on it throws too; dispose it and create a new one.
 library recite_flutter;
 
+export 'ctc_word_aligner.dart';
 export 'lead_cursor.dart';
 export 'recite_tracker_controller.dart';
 export 'recite_worker.dart';

@@ -1,3 +1,7 @@
+## 0.1.5
+
+* Add `CtcWordAligner` and `AlignedWord` for offline CTC Viterbi forced word alignment (`alignAyahFrames`, `alignSurah`, `extractSurahWordPhonemes`, `encodeWordPhonemes`, `formatQuranFlutterWords`), computing exact per-word `startMs` and `endMs` boundaries from `AudioListener` log-probability frames and S8 Quran word phonemes.
+
 ## 0.1.4
 
 * Add `VoiceAyahIndex` for fast multi-ayah phonetic search over an S8 corpus (`fromAsset`, `fromBytes`, `fromJsonMap`, `normalizeArabic`, `search`), enabling real-time "Find Ayah by Voice" suggestions across shared openings.
