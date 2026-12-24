@@ -89,10 +89,18 @@ class ReciteUpdate {
     required this.level,
     required this.isSilent,
     required this.droppedChunks,
+    this.candidate,
+    this.transcript = '',
   });
 
   /// The confirmed word, null until the tracker locks on.
   final ({int surah, int ayah, int word})? cursor;
+
+  /// Early eager ayah-start candidate while searching, before full lock.
+  final ({int surah, int ayah, int word})? candidate;
+
+  /// Live decoded transcript of what the speech engine has heard so far.
+  final String transcript;
   final TrackerState state;
   final bool isLocated;
 
@@ -123,6 +131,10 @@ class ReciteUpdate {
         level,
         isSilent,
         droppedChunks,
+        candidate?.surah ?? _noCursor,
+        candidate?.ayah ?? _noCursor,
+        candidate?.word ?? _noCursor,
+        transcript,
       ];
 
   factory ReciteUpdate._fromMessage(List<Object?> m) => ReciteUpdate(
@@ -136,6 +148,10 @@ class ReciteUpdate {
         level: m[8] as double,
         isSilent: m[9] as bool,
         droppedChunks: m[10] as int,
+        candidate: m.length > 13 && (m[11] as int) != _noCursor
+            ? (surah: m[11] as int, ayah: m[12] as int, word: m[13] as int)
+            : null,
+        transcript: m.length > 14 ? m[14] as String : '',
       );
 }
 
@@ -347,8 +363,13 @@ Future<void> _workerMain(SendPort hello) async {
       }
       ayahWords = cachedAyahWords;
     }
+    final cand = ctl.candidate;
     final update = ReciteUpdate(
       cursor: c == null ? null : (surah: c.surah, ayah: c.ayah, word: c.word),
+      candidate: cand == null
+          ? null
+          : (surah: cand.surah, ayah: cand.ayah, word: cand.word),
+      transcript: ctl.transcript,
       state: ctl.state,
       isLocated: ctl.located,
       ayahWords: ayahWords,
@@ -360,6 +381,8 @@ Future<void> _workerMain(SendPort hello) async {
     final last = lastSent;
     final isNews = last == null ||
         update.cursor != last.cursor ||
+        update.candidate != last.candidate ||
+        update.transcript != last.transcript ||
         update.state != last.state ||
         update.isLocated != last.isLocated ||
         update.isSilent != last.isSilent ||

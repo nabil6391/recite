@@ -1,3 +1,7 @@
+## 0.1.3
+
+* Expose eager `candidate` ayah match and live `transcript` on `ReciteUpdate` so voice search UIs can show live heard text and instant suggestions before full tracker lock.
+
 ## 0.1.2
 
 * Fix iOS Release builds with static framework linkage (`use_frameworks! :linkage => :static`): mark `kReciteCoreKeep` and `recite_flutter_symbols` with `__attribute__((visibility("default"))) __attribute__((used))` and a file-scope volatile sink so `ld -dead_strip` cannot strip `recite_*` FFI symbols, and set `STRIP_STYLE = non-global` in `user_target_xcconfig`.
