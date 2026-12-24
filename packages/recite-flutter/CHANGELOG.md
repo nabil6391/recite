@@ -1,3 +1,7 @@
+## 0.1.4
+
+* Add `VoiceAyahIndex` for fast multi-ayah phonetic search over an S8 corpus (`fromAsset`, `fromBytes`, `fromJsonMap`, `normalizeArabic`, `search`), enabling real-time "Find Ayah by Voice" suggestions across shared openings.
+
 ## 0.1.3
 
 * Expose eager `candidate` ayah match and live `transcript` on `ReciteUpdate` so voice search UIs can show live heard text and instant suggestions before full tracker lock.

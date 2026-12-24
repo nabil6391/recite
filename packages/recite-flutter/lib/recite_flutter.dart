@@ -7,6 +7,7 @@ library recite_flutter;
 export 'lead_cursor.dart';
 export 'recite_tracker_controller.dart';
 export 'recite_worker.dart';
+export 'voice_ayah_index.dart';
 
 import 'dart:convert';
 import 'dart:ffi';
